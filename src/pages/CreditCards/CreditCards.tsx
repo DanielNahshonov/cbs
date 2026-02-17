@@ -201,7 +201,6 @@ const CreditCards: React.FC = () => {
     setOrderForm({ clientId: '', productName: 'Standard Credit Card' });
   };
 
-  const readyOrders = orders.filter((o) => o.status === 'ready');
   const assignableCards = cards; // in real app: cards not yet linked or from pool
 
   const handleAssignCard = () => {

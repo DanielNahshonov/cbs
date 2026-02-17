@@ -31,7 +31,7 @@ export const mockAuthApi = {
     throw new Error('Invalid credentials');
   },
 
-  verifyOtp: async (token: string, otp: string): Promise<AuthResponse> => {
+  verifyOtp: async (_token: string, otp: string): Promise<AuthResponse> => {
     await delay(500);
     
     if (otp === AUTH_CONFIG.TEST_USER.otp) {
