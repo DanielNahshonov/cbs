@@ -1,0 +1,28 @@
+.languageSwitcher {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.langButton {
+  padding: 6px 12px;
+  border: 2px solid #E5E7EB;
+  background: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  min-width: 50px;
+}
+
+.langButton:hover {
+  border-color: #0066CC;
+  background: #F3F4F6;
+}
+
+.langButton.active {
+  background: #0066CC;
+  color: white;
+  border-color: #0066CC;
+}

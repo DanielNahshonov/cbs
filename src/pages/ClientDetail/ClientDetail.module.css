@@ -1,0 +1,425 @@
+.container {
+  padding: 32px;
+  min-height: 100vh;
+  background: #F9FAFB;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+  color: #6B7280;
+  font-size: 18px;
+}
+
+.empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: #6B7280;
+}
+
+.empty p {
+  font-size: 18px;
+  margin: 0 0 20px 0;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.section {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+.section h2 {
+  margin: 0 0 24px 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+.infoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.infoItem label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #6B7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.infoItem p {
+  margin: 0;
+  font-size: 16px;
+  color: #111827;
+}
+
+.status {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-block;
+}
+
+.status.active {
+  background: #D1FAE5;
+  color: #065F46;
+}
+
+.status.blocked {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.status.closed {
+  background: #F3F4F6;
+  color: #6B7280;
+}
+
+.accountsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.accountCard {
+  background: #F9FAFB;
+  border-radius: 8px;
+  padding: 20px;
+  border-left: 4px solid #0066CC;
+}
+
+.accountHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.accountHeader h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.accountNumber {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: #6B7280;
+}
+
+.balance {
+  font-size: 24px;
+  font-weight: 700;
+  color: #0066CC;
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.cardCard {
+  background: #F9FAFB;
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cardActions {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+.cardType {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6B7280;
+  text-transform: uppercase;
+}
+
+.cardNumber {
+  font-family: 'Courier New', monospace;
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.summaryCard {
+  background: linear-gradient(135deg, #0066CC 0%, #CC0000 100%);
+  border-radius: 12px;
+  padding: 32px;
+  text-align: center;
+  color: white;
+}
+
+.summaryCard h3 {
+  margin: 0 0 16px 0;
+  font-size: 16px;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.totalAmount {
+  margin: 0;
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.feesList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.feeItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background: #F9FAFB;
+  border-radius: 8px;
+  border: 1px solid #E5E7EB;
+}
+
+.feeItem > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.feeItem strong {
+  color: #111827;
+  font-size: 16px;
+}
+
+.feeType {
+  color: #6B7280;
+  font-size: 12px;
+}
+
+.noFees {
+  color: #6B7280;
+  font-size: 14px;
+  margin: 0;
+  text-align: center;
+  padding: 20px;
+}
+
+.feeModalContent {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.availableFeesList {
+  max-height: 400px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.availableFeesList .feeItem {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.availableFeesList .feeItem:hover {
+  background: #F3F4F6;
+  border-color: #0066CC;
+}
+
+/* Transactions */
+.transactionFilters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.transactionFilters label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.filterSelect {
+  padding: 8px 14px;
+  border: 2px solid #E5E7EB;
+  border-radius: 8px;
+  font-size: 14px;
+  background: white;
+  cursor: pointer;
+  min-width: 200px;
+}
+
+.filterSelect:focus {
+  outline: none;
+  border-color: #0066CC;
+}
+
+.transactionsTableWrapper {
+  overflow-x: auto;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+}
+
+.transactionsTable {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+.transactionsTable thead {
+  background: #F9FAFB;
+}
+
+.transactionsTable th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6B7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+[dir="rtl"] .transactionsTable th {
+  text-align: right;
+}
+
+.transactionsTable td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #E5E7EB;
+  font-size: 14px;
+  color: #111827;
+}
+
+.transactionsTable tbody tr:hover {
+  background: #F9FAFB;
+}
+
+.transactionsTable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.txTypeBadge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  background: #E5E7EB;
+  color: #374151;
+}
+
+.txCountry {
+  font-size: 12px;
+  color: #6B7280;
+  margin-left: 4px;
+}
+
+.amountIn {
+  font-weight: 600;
+  color: #059669;
+}
+
+.amountOut {
+  font-weight: 600;
+  color: #DC2626;
+}
+
+.status.pending {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.status.failed {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.status.cancelled {
+  background: #F3F4F6;
+  color: #6B7280;
+}
+
+.modalForm {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.modalForm label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.select {
+  padding: 10px 14px;
+  border: 2px solid #E5E7EB;
+  border-radius: 8px;
+  font-size: 14px;
+  background: white;
+  cursor: pointer;
+}
+
+.select:focus {
+  outline: none;
+  border-color: #0066CC;
+}
+
+.modalActions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}

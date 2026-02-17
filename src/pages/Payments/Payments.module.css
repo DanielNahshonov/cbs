@@ -1,0 +1,143 @@
+.container {
+  padding: 32px;
+  min-height: 100vh;
+  background: #F9FAFB;
+}
+
+.header {
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  margin: 0 0 16px 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.filters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filters > div {
+  flex: 1;
+  min-width: 200px;
+}
+
+.select {
+  padding: 10px 14px;
+  border: 2px solid #E5E7EB;
+  border-radius: 8px;
+  font-size: 14px;
+  background: white;
+  cursor: pointer;
+  min-width: 150px;
+}
+
+.select:focus {
+  outline: none;
+  border-color: #0066CC;
+}
+
+.tableWrapper {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1200px;
+}
+
+.table thead {
+  background: #F9FAFB;
+}
+
+.table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6B7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+[dir="rtl"] .table th {
+  text-align: right;
+}
+
+.table td {
+  padding: 16px;
+  border-bottom: 1px solid #E5E7EB;
+  color: #111827;
+  font-size: 14px;
+}
+
+.table tbody tr:hover {
+  background: #F9FAFB;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.accountNumber {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: #6B7280;
+}
+
+.amount {
+  font-weight: 600;
+  color: #111827;
+}
+
+.reference {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: #6B7280;
+}
+
+.status {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-block;
+}
+
+.status.completed {
+  background: #D1FAE5;
+  color: #065F46;
+}
+
+.status.pending {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.status.failed {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: #6B7280;
+  background: white;
+  border-radius: 12px;
+}
+
+.empty p {
+  font-size: 18px;
+  margin: 0;
+}
