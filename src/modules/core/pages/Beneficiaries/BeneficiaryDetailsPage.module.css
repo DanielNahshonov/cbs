@@ -1,0 +1,62 @@
+.page { padding: 0; }
+
+.skeleton {
+  height: 120px;
+  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.error {
+  padding: 16px;
+  background: #fef2f2;
+  color: #991b1b;
+  border-radius: 8px;
+}
+
+.form {
+  margin-top: 16px;
+  padding: 20px;
+  background: var(--surface-subtle, #f9fafb);
+  border-radius: 8px;
+  border: 1px solid var(--border, #e5e7eb);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 12px 20px;
+  align-items: center;
+  margin-bottom: 16px;
+  max-width: 560px;
+}
+
+.grid label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary, #6b7280);
+}
+
+.grid input {
+  padding: 8px 12px;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.grid input:disabled {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.modalActions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}

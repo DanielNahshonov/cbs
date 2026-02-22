@@ -1,4 +1,5 @@
 export * from './colors';
+export * from './permissions';
 
 // API Configuration
 export const API_BASE_URL = '/api';

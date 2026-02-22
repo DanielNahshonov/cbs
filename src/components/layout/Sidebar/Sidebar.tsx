@@ -1,47 +1,53 @@
-import { useTranslation } from 'react-i18next';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { useMenuItems, type MenuItem } from '../../../hooks/useMenuItems';
 import styles from './Sidebar.module.css';
 
-interface MenuItem {
-  path: string;
-  label: string;
-  icon?: string;
+function NavSection({ item, location }: { item: MenuItem; location: ReturnType<typeof useLocation> }) {
+  const navigate = useNavigate();
+  const isActive = (path: string) =>
+      location.pathname === path || (path.length > 1 && location.pathname.startsWith(path + '/'));
+
+  if (item.children && item.children.length > 0) {
+    return (
+      <div className={styles.section}>
+        <div className={styles.sectionTitle}>{item.label}</div>
+        {item.children.map((child) => (
+          <button
+            key={child.path}
+            className={`${styles.navItem} ${isActive(child.path) ? styles.active : ''}`}
+            onClick={() => navigate(child.path)}
+          >
+            {child.label}
+          </button>
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <button
+      className={`${styles.navItem} ${location.pathname === item.path ? styles.active : ''}`}
+      onClick={() => navigate(item.path)}
+    >
+      {item.label}
+    </button>
+  );
 }
 
 const Sidebar: React.FC = () => {
-  const { t } = useTranslation();
-  const navigate = useNavigate();
   const location = useLocation();
-
-  const menuItems: MenuItem[] = [
-    { path: '/dashboard', label: t('nav.dashboard') },
-    { path: '/clients', label: t('nav.clients') },
-    { path: '/transactions', label: t('nav.transactions') },
-    { path: '/payments', label: t('nav.payments') },
-    { path: '/credit-cards', label: t('nav.creditCards') },
-    { path: '/client-registration', label: t('nav.clientRegistration') },
-    { path: '/loans', label: t('nav.loans') },
-    { path: '/loan-products', label: t('nav.loanProducts') },
-    { path: '/fees', label: t('nav.fees') },
-    { path: '/fee-types', label: t('nav.feeTypes') },
-  ];
+  const menuItems = useMenuItems();
 
   return (
     <aside className={styles.sidebar}>
       <div className={styles.logo}>
         <h2>MONOX</h2>
-        <p className={styles.subtitle}>Core Banking</p>
+        <p className={styles.subtitle}>Plus Bank</p>
       </div>
-      
+
       <nav className={styles.nav}>
         {menuItems.map((item) => (
-          <button
-            key={item.path}
-            className={`${styles.navItem} ${location.pathname === item.path ? styles.active : ''}`}
-            onClick={() => navigate(item.path)}
-          >
-            {item.label}
-          </button>
+          <NavSection key={item.path} item={item} location={location} />
         ))}
       </nav>
     </aside>

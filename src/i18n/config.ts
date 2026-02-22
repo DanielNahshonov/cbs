@@ -4,6 +4,8 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 import enTranslations from './locales/en.json';
 import heTranslations from './locales/he.json';
 
+// To add a new language: create src/i18n/locales/<code>.json with the same key structure as en.json,
+// then add to resources below, e.g. fr: { translation: frTranslations }. RTL is applied in MainLayout for 'he'.
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)

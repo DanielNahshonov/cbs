@@ -1,0 +1,27 @@
+.page { padding: 0; max-width: 560px; }
+.page h1 { margin: 0 0 20px 0; font-size: 20px; }
+
+.form {
+  padding: 20px;
+  background: var(--surface-subtle, #f9fafb);
+  border-radius: 8px;
+  border: 1px solid var(--border, #e5e7eb);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 12px 20px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.grid label { font-size: 14px; font-weight: 500; color: var(--text-secondary, #6b7280); }
+.grid input, .grid select {
+  padding: 8px 12px;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.actions { display: flex; gap: 12px; margin-top: 16px; }

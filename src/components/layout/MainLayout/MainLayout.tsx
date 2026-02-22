@@ -1,48 +1,30 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Outlet } from 'react-router-dom';
 import Sidebar from '../Sidebar/Sidebar';
 import LanguageSwitcher from '../../common/LanguageSwitcher/LanguageSwitcher';
 import Button from '../../common/Button/Button';
-import { authApi } from '../../../services/api/auth';
+import { useAuth } from '../../../contexts/AuthContext';
 import styles from './MainLayout.module.css';
 
 interface MainLayoutProps {
-  children: ReactNode;
+  children?: ReactNode;
 }
 
 const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  const [user, setUser] = useState<{ firstName?: string; lastName?: string } | null>(null);
+  const { user, logout } = useAuth();
 
   useEffect(() => {
     document.documentElement.dir = i18n.language === 'he' ? 'rtl' : 'ltr';
     document.documentElement.lang = i18n.language;
   }, [i18n.language]);
 
-  useEffect(() => {
-    const loadUser = async () => {
-      try {
-        const userData = await authApi.getCurrentUser();
-        setUser(userData);
-      } catch {
-        setUser(null);
-      }
-    };
-    loadUser();
-  }, []);
-
   const handleLogout = async () => {
-    try {
-      await authApi.logout();
-    } catch {
-      // ignore
-    } finally {
-      localStorage.removeItem('monox_auth_token');
-      navigate('/login');
-    }
+    await logout();
+    navigate('/login');
   };
 
   return (
@@ -66,7 +48,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
           </div>
         </header>
         <div className={styles.content}>
-          {children}
+          {children ?? <Outlet />}
         </div>
       </main>
     </div>

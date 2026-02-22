@@ -1,0 +1,147 @@
+.wrapper {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.th,
+.td {
+  padding: 12px 16px;
+  text-align: start;
+  border-bottom: 1px solid var(--border, #e5e7eb);
+}
+
+.th.numeric,
+.td.numeric {
+  text-align: end;
+}
+
+[dir="rtl"] .th.numeric,
+[dir="rtl"] .td.numeric {
+  text-align: start;
+}
+
+.th {
+  font-weight: 600;
+  color: var(--text-secondary, #374151);
+  background: var(--surface-subtle, #f9fafb);
+  white-space: nowrap;
+}
+
+.sortBtn,
+.thText {
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sortBtn:disabled,
+.thText {
+  cursor: default;
+}
+
+.sortIcon {
+  opacity: 0.8;
+}
+
+.td {
+  color: var(--text-primary, #111827);
+}
+
+.clickableRow {
+  cursor: pointer;
+}
+
+.clickableRow:hover {
+  background: var(--surface-hover, #f3f4f6);
+}
+
+.skeleton {
+  padding: 24px;
+}
+
+.skeletonBar {
+  height: 24px;
+  background: linear-gradient(
+    90deg,
+    #e5e7eb 25%,
+    #f3f4f6 50%,
+    #e5e7eb 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.2s ease-in-out infinite;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.skeletonBar:last-child {
+  margin-bottom: 0;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border, #e5e7eb);
+  font-size: 13px;
+  color: var(--text-secondary, #6b7280);
+}
+
+.paginationButtons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pageBtn {
+  padding: 6px 10px;
+  border: 1px solid var(--border, #e5e7eb);
+  background: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.pageBtn:hover:not(:disabled) {
+  background: var(--surface-subtle, #f9fafb);
+}
+
+.pageBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pageInfo {
+  min-width: 60px;
+  text-align: center;
+}

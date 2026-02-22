@@ -1,0 +1,99 @@
+.wizard {
+  padding: 0;
+  max-width: 640px;
+}
+
+.wizard h1 {
+  margin: 0 0 20px 0;
+  font-size: 20px;
+}
+
+.steps {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.step,
+.stepActive {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border, #e5e7eb);
+  background: #fff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.stepActive {
+  background: #0066CC;
+  color: #fff;
+  border-color: #0066CC;
+}
+
+.panel {
+  padding: 20px;
+  background: var(--surface-subtle, #f9fafb);
+  border-radius: 8px;
+  border: 1px solid var(--border, #e5e7eb);
+  margin-bottom: 16px;
+}
+
+.panel h3,
+.panel h4 {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+}
+
+.panel label {
+  display: block;
+  margin: 12px 0 4px 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.panel select,
+.panel input {
+  width: 100%;
+  max-width: 320px;
+  padding: 8px 12px;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.feeOverrides {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.feeOverrides input {
+  max-width: 120px;
+}
+
+.panel ul {
+  margin: 8px 0;
+  padding-inline-start: 20px;
+}
+
+.checkPass { color: #059669; }
+.checkWarn { color: #d97706; }
+.checkFail { color: #dc2626; font-weight: 500; }
+
+.error {
+  color: #dc2626;
+  margin-top: 12px;
+}
+
+.hint {
+  font-size: 13px;
+  color: #6b7280;
+  margin-top: 8px;
+}
+
+.nav {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}

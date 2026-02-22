@@ -1,5 +1,6 @@
 import type { LoginCredentials, AuthResponse, User } from '../../types';
 import { AUTH_CONFIG } from '../../constants';
+import { PERMISSIONS } from '../../constants/permissions';
 
 const mockUser: User = {
   id: '1',
@@ -8,6 +9,7 @@ const mockUser: User = {
   firstName: 'Admin',
   lastName: 'User',
   phone: '+7 (999) 123-45-67',
+  permissions: Object.values(PERMISSIONS) as User['permissions'],
 };
 
 // Simulate API delay

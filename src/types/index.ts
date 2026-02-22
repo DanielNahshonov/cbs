@@ -1,4 +1,6 @@
-// User Types
+import type { Permission } from '../constants/permissions';
+
+// User Types (RBAC: menu and route guards use user.permissions)
 export interface User {
   id: string;
   username: string;
@@ -6,6 +8,7 @@ export interface User {
   firstName: string;
   lastName: string;
   phone?: string;
+  permissions: Permission[];
 }
 
 // Auth Types
@@ -146,3 +149,5 @@ export interface ClientRegistration {
 }
 
 export type RegistrationStep = 'passport' | 'photo' | 'documents' | 'review';
+
+export * from './entities';
